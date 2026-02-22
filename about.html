@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Map – About</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    background:url('olinpic.png') no-repeat center center fixed;
+    background-size:cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+/* Glass Container */
+.about-box{
+    width:700px;
+    max-width:90%;
+    background:rgba(255,255,255,0.25);
+    padding:50px 40px;
+    border-radius:15px;
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 35px rgba(45,137,239,0.6);
+}
+
+.about-box h2{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:20px;
+    color:#00c8ff;
+    text-shadow:0 0 10px #00c8ff;
+}
+
+.about-content{
+    font-size:16px;
+    line-height:1.7;
+    color:#e6faff;
+    white-space:pre-line;
+}
+
+.back-home{
+    margin-top:25px;
+    text-align:center;
+}
+
+.back-home a{
+    padding:10px 20px;
+    background:#2d89ef;
+    border-radius:8px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.back-home a:hover{
+    background:#1b5dab;
+    box-shadow:0 0 15px #1b5dab;
+}
+</style>
+</head>
+<body>
+
+<div class="about-box">
+    <h2>About the QR Code Digital Map</h2>
+
+    <div class="about-content" id="aboutText">
+        Loading content...
+    </div>
+
+    <div class="back-home">
+        <a href="index.html">⟵ Back to Home</a>
+    </div>
+</div>
+
+<script>
+// Load saved content
+const savedContent = localStorage.getItem("aboutContent");
+
+if(savedContent){
+    document.getElementById("aboutText").innerText = savedContent;
+}else{
+    document.getElementById("aboutText").innerText =
+`The QR Code-Based Digital School Map is designed to provide efficient navigation inside the campus.
+
+It helps students, teachers, and visitors locate classrooms, offices, and facilities easily.
+
+This system improves accessibility, saves time, and enhances campus navigation experience.`;
+}
+</script>
+
+</body>
+</html>

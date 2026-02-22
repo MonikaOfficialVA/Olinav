@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Map – School Digital Map System</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* Full-page background image */
+body{
+    min-height: 100vh;
+    background: url('olinpic.png') no-repeat center center fixed;
+    background-size: cover;
+    color: #00c8ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Header */
+header{
+    font-size: 28px;
+    font-weight: bold;
+    color: #00c8ff;
+    text-align: center;
+    text-shadow: 0 0 10px #00c8ff, 0 0 20px #2d89ef;
+    padding: 30px 0 10px 0;
+}
+
+/* Page Title */
+.page-title{
+    text-align:center;
+    font-size:32px;
+    color:#00c8ff;
+    text-shadow: 0 0 12px #00c8ff, 0 0 20px #2d89ef;
+    margin: 20px 20px 30px 20px;
+}
+
+/* Map Container */
+.map-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+    width: 80%;         /* mas liit */
+    max-width: 800px;   /* dati 1000px */
+}
+
+.map-container img{
+    width: 100%;
+    height: auto;
+    border: 2px solid #00c8ff;
+    border-radius: 15px;
+    box-shadow: 0 0 25px #2d89ef;
+}
+
+/* Back Button */
+.back-home{
+    margin-bottom: 30px;
+}
+
+.back-home a{
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 10px;
+    background: #2d89ef;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.back-home a:hover{
+    background: #1b5dab;
+    box-shadow: 0 0 18px #1b5dab;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:15px;
+    font-size:14px;
+    color:#00c8ff;
+    text-shadow: 0 0 10px #00c8ff;
+    margin-bottom:20px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .page-title{
+        font-size:26px;
+    }
+
+    .map-container{
+        width:90%;
+        max-width:600px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+SCHOOL DIGITAL MAP SYSTEM
+</header>
+
+<div class="page-title">
+View Campus Map
+</div>
+
+<div class="map-container">
+    <img src="view.jpg" alt="Campus Map">
+</div>
+
+<!-- Back Button -->
+<div class="back-home">
+    <a href="index.html">⟵ Back to Home</a>
+</div>
+
+<footer>
+© 2026 School Digital Map System | Designed for Students
+</footer>
+
+</body>
+</html>

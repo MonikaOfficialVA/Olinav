@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Messages – Olinsterg College Digital Map</title>
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif;}
+body, html {
+    height:100%;
+    /* Glassy admin background */
+    background: url('olinpic.png') no-repeat center center fixed;
+    background-size: cover;
+    color:#fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Page header */
+header {
+    text-align:center;
+    padding:25px;
+    text-shadow:0 0 12px #00c8ff,0 0 20px #00eaff;
+}
+
+header h1 {
+    font-size:36px;
+    color:#00c8ff;
+}
+
+header p {
+    color:#aeeaff;
+    font-size:16px;
+}
+
+/* Container for messages */
+.container {
+    width:90%;
+    max-width:1000px;
+    margin:20px auto 50px;
+}
+
+h2 {
+    text-align:center;
+    color:#00c8ff;
+    font-size:28px;
+    margin-bottom:25px;
+    text-shadow:0 0 10px #00c8ff,0 0 20px #2d89ef;
+}
+
+/* Messages box with glass effect */
+.messages-box {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow:0 0 25px rgba(45,137,239,0.6);
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+/* Individual message */
+.message {
+    border-bottom: 1px solid #00c8ff;
+    padding: 12px 0;
+}
+
+.message:last-child {border-bottom:none;}
+.message h3 {
+    color:#00c8ff;
+    margin-bottom:5px;
+    font-size:18px;
+    text-shadow:0 0 8px #00c8ff;
+}
+
+.message p {
+    color:#e0f7ff;
+    margin-bottom:5px;
+    font-size:15px;
+}
+
+.message em {
+    color:#aeeaff;
+    font-size:13px;
+}
+
+/* Delete button */
+.delete-btn {
+    background:#ff5555;
+    color:white;
+    border:none;
+    padding:6px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:5px;
+    transition:0.3s;
+}
+.delete-btn:hover {background:#ff2222;}
+
+/* Action links below messages */
+.actions {
+    margin-top:25px;
+    text-align:center;
+}
+
+.actions a {
+    display:inline-block;
+    margin:5px;
+    color: #00c8ff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 22px;
+    border-radius:12px;
+    background: rgba(255,255,255,0.1);
+    box-shadow:0 0 25px rgba(45,137,239,0.6);
+    transition:0.3s;
+}
+
+.actions a:hover {
+    background: rgba(0,200,255,0.2);
+    color:#00eaff;
+}
+</style>
+</head>
+
+<body>
+<header>
+    <h1>Olinsterg College Digital Map</h1>
+    <p>Admin Messages</p>
+</header>
+
+<div class="container">
+    <h2>User Feedback Messages</h2>
+
+    <div class="messages-box" id="messagesBox">
+        <!-- Messages will load here -->
+    </div>
+
+    <div class="actions">
+        <a href="#" onclick="clearMessages()">🗑 Clear All Messages</a>
+        <a href="admin.html">⟵ Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+let messages = JSON.parse(localStorage.getItem('messages') || '[]');
+const messagesBox = document.getElementById('messagesBox');
+
+function displayMessages(){
+    if(messages.length === 0){
+        messagesBox.innerHTML = "<p style='text-align:center; color:#aeeaff;'>No messages yet.</p>";
+        return;
+    }
+    messagesBox.innerHTML = messages.map((msg, index) => `
+        <div class="message">
+            <h3>${msg.name} (${msg.email})</h3>
+            <p>${msg.message}</p>
+            <em>${msg.date}</em><br>
+            <button class="delete-btn" onclick="deleteMessage(${index})">Delete</button>
+        </div>
+    `).join('');
+}
+
+function deleteMessage(index){
+    if(confirm("Delete this message?")){
+        messages.splice(index,1);
+        localStorage.setItem('messages', JSON.stringify(messages));
+        displayMessages();
+    }
+}
+
+function clearMessages(){
+    if(confirm("Are you sure you want to delete all messages?")){
+        messages=[];
+        localStorage.removeItem('messages');
+        displayMessages();
+        alert("All messages cleared.");
+    }
+}
+
+displayMessages();
+</script>
+
+</body>
+</html>

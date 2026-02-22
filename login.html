@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Map – Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: url('olinpic.png') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+}
+
+/* LOGIN BOX */
+.login-box {
+    width: 450px;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 50px 40px;
+    border-radius: 15px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 35px rgba(45,137,239,0.6);
+    text-align: center;
+}
+
+/* TITLE */
+.login-box h2 {
+    font-size: 36px;
+    margin-bottom: 30px;
+    color: #00c8ff;
+    text-shadow: 0 0 10px #00c8ff, 0 0 20px #2d89ef;
+}
+
+/* LABELS */
+.input-group {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    font-size: 16px;
+    color: #aeeaff;
+}
+
+/* INPUT */
+.input-group input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #00c8ff;
+    background: rgba(0, 0, 0, 0.3);
+    font-size: 16px;
+    color: white;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #2d89ef;
+    box-shadow: 0 0 12px #2d89ef;
+}
+
+/* SHOW PASSWORD */
+.show-password {
+    margin-top: 5px;
+    font-size: 14px;
+    color: #80cfff;
+    cursor: pointer;
+}
+
+/* LOGIN BUTTONS */
+.btn-login, .btn-user {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.btn-login {
+    background: #2d89ef;
+    color: #fff;
+}
+
+.btn-login:hover {
+    background: #1b5dab;
+    box-shadow: 0 0 18px #1b5dab;
+}
+
+.btn-user {
+    background: #1bcf5f;
+    color: #001a33;
+}
+
+.btn-user:hover {
+    background: #27e87d;
+    box-shadow: 0 0 18px #27e87d;
+}
+
+/* BACK TO HOME LINK */
+.back-home {
+    margin-top: 12px;
+}
+.back-home a {
+    color: #00c8ff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+.back-home a:hover {
+    color: #00eaff;
+    text-decoration: underline;
+}
+
+/* ERROR MESSAGE */
+.error {
+    margin-top: 12px;
+    color: #ff4d4d;
+    display: none;
+    font-size: 15px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h2>Admin Login</h2>
+
+    <form id="loginForm">
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="Enter admin username" required>
+        </div>
+
+        <div class="input-group" id="passwordGroup">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter admin password" required>
+            <div class="show-password">
+                <input type="checkbox" id="togglePassword"> Show Password
+            </div>
+        </div>
+
+        <button type="submit" class="btn-login">Login as Admin</button>
+
+        <p class="error" id="errorMessage">Invalid username or password</p>
+    </form>
+
+    <hr style="margin:20px 0; border:0.5px solid rgba(255,255,255,0.3);">
+
+    <!-- DIRECT USER BUTTON -->
+    <button class="btn-user" onclick="window.location.href='user.html'">Continue as User</button>
+
+    <!-- BACK TO HOME LINK -->
+    <div class="back-home">
+        <a href="index.html">⟵ Back to Home</a>
+    </div>
+</div>
+
+<script>
+// Show/hide password (for admin)
+const togglePassword = document.getElementById('togglePassword');
+const password = document.getElementById('password');
+
+togglePassword.addEventListener('change', function() {
+    password.type = this.checked ? 'text' : 'password';
+});
+
+// Admin login logic
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const passwordVal = password.value.trim();
+    const errorMessage = document.getElementById("errorMessage");
+
+    if(username.toLowerCase() === "admin" && passwordVal === "admin123"){
+        window.location.href = "admin.html";
+    } else {
+        errorMessage.style.display = "block";
+    }
+});
+</script>
+
+</body>
+</html>

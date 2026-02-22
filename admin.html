@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Map – Admin Dashboard</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Full-page background */
+body {
+    min-height: 100vh;
+    background: url('olinpic.png') no-repeat center center fixed;
+    background-size: cover;
+    color: #00c8ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Header */
+header {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 25px 30px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 0 35px rgba(45,137,239,0.6);
+}
+
+/* Title with logo */
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* space between logo and text */
+}
+
+.header-title img {
+    width: 50px;  /* small circular logo */
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid #00c8ff;
+    box-shadow: 0 0 15px #2d89ef;
+}
+
+header h1 {
+    color: #00c8ff;
+    text-shadow: 0 0 10px #00c8ff, 0 0 20px #2d89ef;
+    font-size: 28px;
+}
+
+/* Navigation */
+nav a {
+    display: inline-block;
+    margin-left: 15px;
+    padding: 10px 18px;
+    background: rgba(0,200,255,0.3);
+    color: #00c8ff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 12px;
+    transition: 0.3s;
+    box-shadow: 0 0 10px rgba(0,200,255,0.4);
+}
+
+nav a:hover {
+    background: rgba(0,200,255,0.5);
+    box-shadow: 0 0 25px #2d89ef;
+    color: white;
+}
+
+/* Main dashboard area */
+main {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 60px 20px;
+}
+
+/* Cards */
+.card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 30px 20px;
+    border-radius: 20px;
+    width: 250px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(45,137,239,0.5);
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 50px #2d89ef;
+    background: rgba(0,200,255,0.2);
+}
+
+.card h2 {
+    color: #00c8ff;
+    font-size: 22px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px #00c8ff, 0 0 20px #2d89ef;
+}
+
+.card p {
+    font-size: 16px;
+    color: #e0f7ff;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    main {
+        padding: 40px 10px;
+    }
+
+    .card {
+        width: 90%;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px 20px;
+    }
+
+    nav a {
+        margin-left: 0;
+        margin-top: 5px;
+    }
+
+    .header-title {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-title">
+        <!-- Small circular logo -->
+        <img src="3TB.jpg" alt="Logo">
+        <h1>Admin Dashboard</h1>
+    </div>
+    <nav>
+        <a href="user.html">User</a>
+        <a href="index.html">Logout</a>
+    </nav>
+</header>
+
+<main>
+    <div class="card" onclick="window.location.href='map2.html'">
+        <h2>UPDATE MAP</h2>
+        <p>Modify campus map & floor labels</p>
+    </div>
+    <div class="card" onclick="window.location.href='details.html'">
+        <h2>BUILDING DETAILS</h2>
+        <p>Edit building info & floor descriptions</p>
+    </div>
+    <div class="card" onclick="window.location.href='about2.html'">
+        <h2>UPDATE ABOUT</h2>
+        <p>Edit About page content</p>
+    </div>
+    <div class="card" onclick="window.location.href='message.html'">
+        <h2>FEEDBACK</h2>
+        <p>View user feedback & messages</p>
+    </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel – Edit About</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    background:url('olinpic.png') no-repeat center center fixed;
+    background-size:cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+/* Glass Box */
+.admin-box{
+    width:700px;
+    max-width:90%;
+    background:rgba(255,255,255,0.25);
+    padding:40px;
+    border-radius:15px;
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 35px rgba(45,137,239,0.6);
+}
+
+.admin-box h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#00c8ff;
+    text-shadow:0 0 10px #00c8ff;
+}
+
+textarea{
+    width:100%;
+    height:200px;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #00c8ff;
+    background:rgba(0,0,0,0.3);
+    color:white;
+    font-size:15px;
+    resize:none;
+}
+
+button{
+    margin-top:15px;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#2d89ef;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1b5dab;
+    box-shadow:0 0 15px #1b5dab;
+}
+
+.success{
+    margin-top:10px;
+    text-align:center;
+    color:#00ffcc;
+    display:none;
+}
+
+.back-home{
+    margin-top:15px;
+    text-align:center;
+}
+
+.back-home a{
+    display:inline-block;
+    margin-top:10px;
+    padding:10px 20px;
+    border-radius:8px;
+    background:#2d89ef;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.back-home a:hover{
+    background:#1b5dab;
+    box-shadow:0 0 12px #1b5dab;
+}
+</style>
+</head>
+<body>
+
+<div class="admin-box">
+    <h2>Edit About Page</h2>
+
+    <textarea id="editAbout"></textarea>
+
+    <button onclick="saveContent()">Save Changes</button>
+
+    <div class="success" id="successMsg">Content Updated Successfully!</div>
+
+    <div class="back-home">
+        <a href="admin.html">⟵ Back to Admin Panel</a><br>
+        <a href="about.html">View About Page</a>
+    </div>
+</div>
+
+<script>
+const textarea = document.getElementById("editAbout");
+
+// Load existing content
+textarea.value = localStorage.getItem("aboutContent") || "";
+
+function saveContent(){
+    localStorage.setItem("aboutContent", textarea.value);
+    document.getElementById("successMsg").style.display = "block";
+}
+</script>
+
+</body>
+</html>

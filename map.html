@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olinsterg College Map - User View</title>
+
+<style>
+/* GLOBAL STYLES */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: url('olinpic.png') no-repeat center center fixed;
+    background-size: cover;
+    color: #00c8ff;
+}
+
+/* PAGE TITLE */
+h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin: 30px 0;
+    text-shadow: 0 0 14px #00c8ff, 0 0 28px #2d89ef;
+}
+
+/* HEADER */
+header {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    box-sizing: border-box;
+}
+
+.icon-btn, .hamburger {
+    font-size: 2rem;
+    cursor: pointer;
+    color: #00c8ff;
+    text-shadow: 0 0 8px #00c8ff;
+}
+
+/* HAMBURGER MENU */
+.menu {
+    display: none;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: rgba(0, 20, 40, 0.9);
+    border: 2px solid #00c8ff;
+    border-radius: 12px;
+    flex-direction: column;
+    min-width: 180px;
+    z-index: 10;
+}
+
+.menu a {
+    color: #00c8ff;
+    padding: 12px 15px;
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 1px solid #00c8ff;
+    display: block;
+}
+
+.menu a:last-child {
+    border-bottom: none;
+}
+
+.menu a:hover {
+    background: rgba(0, 40, 70, 0.7);
+}
+
+/* CARDS GRID */
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    max-width: 1200px;
+    width: 100%;
+    margin-bottom: 40px;
+    padding: 0 20px;
+}
+
+/* CARD STYLING */
+.card {
+    width: 180px;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(12px);
+    border: 2px solid #00c8ff;
+    border-radius: 15px;
+    box-shadow: 0 0 18px #2d89ef;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    color: #00c8ff;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 30px #00eaff;
+}
+
+.card img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    display: block;
+    margin: auto;
+}
+
+.card p {
+    margin: 10px 0;
+    font-weight: bold;
+    font-size: 1rem;
+    text-shadow: 0 0 8px #00c8ff;
+    pointer-events: none;
+}
+
+/* BACK BUTTON */
+.back-btn {
+    display: inline-block;
+    margin-bottom: 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #00c8ff;
+    text-decoration: none;
+    text-shadow: 0 0 12px #00c8ff, 0 0 20px #2d89ef;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    color: #00eaff;
+    text-shadow: 0 0 15px #00eaff, 0 0 28px #00eaff;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px){
+    .card { width: 140px; }
+    .card img { height: 100px; }
+    h2 { font-size: 2rem; }
+}
+
+@media(max-width: 480px){
+    .card { width: 120px; }
+    .card img { height: 90px; }
+    h2 { font-size: 1.8rem; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <span class="icon-btn" onclick="window.location.href='user.html'">&#8592;</span>
+    <h2>Olinsterg College Campus Map</h2>
+    <span class="hamburger" onclick="toggleMenu()">&#9776;</span>
+
+    <div class="menu" id="menu">
+        <a href="user.html">Dashboard</a>
+        <a href="legend.html">Legend Key</a>
+        <a href="ground.html">Ground Floor</a>
+        <a href="second.html">Second Floor</a>
+        <a href="third.html">Third Floor</a>
+        <a href="Roof.html">Roof Deck</a>
+        <a href="Library.html">Library</a>
+        <a href="Faculty.html">Faculty Office</a>
+        <a href="Canteen.html">Canteen</a>
+        <a href="Lobby.html">Lobby</a>
+        <a href="Clinic.html">Clinic</a>
+        <a href="Olins map.html">All Campus Map</a>
+    </div>
+</header>
+
+<!-- CARDS GRID -->
+<div class="cards-container">
+    <a href="ground.html" class="card"><img src="ground.jpg" alt=""><p>Ground Floor</p></a>
+    <a href="second.html" class="card"><img src="second.jpg" alt=""><p>Second Floor</p></a>
+    <a href="third.html" class="card"><img src="third.jpg" alt=""><p>Third Floor</p></a>
+    <a href="Roof.html" class="card"><img src="roof.jpg" alt=""><p>Roof Deck</p></a>
+    <a href="Library.html" class="card"><img src="library.png" alt=""><p>Library</p></a>
+    <a href="Faculty.html" class="card"><img src="faculty.png" alt=""><p>Faculty Office</p></a>
+    <a href="Canteen.html" class="card"><img src="canteen.jpg" alt=""><p>Canteen</p></a>
+    <a href="Lobby.html" class="card"><img src="lobby.jpg" alt=""><p>Lobby</p></a>
+    <a href="Clinic.html" class="card"><img src="clinic.jpg" alt=""><p>Clinic</p></a>
+    <a href="legend.html" class="card"><img src="key.jpg" alt=""><p>Legend Key</p></a>
+    <a href="allmap.html" class="card"><img src="map.jpg" alt=""><p>All Campus Map</p></a>
+</div>
+
+<a class="back-btn" href="user.html">⟵ Back to Dashboard</a>
+
+<script>
+function toggleMenu() {
+    const menu = document.getElementById('menu');
+    menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+}
+</script>
+
+</body>
+</html>
